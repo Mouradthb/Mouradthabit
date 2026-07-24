@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
+import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
@@ -25,15 +26,23 @@ export function Hero() {
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div className="w-full max-w-md overflow-hidden rounded-[32px] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 shadow-[var(--shadow-md)]">
-          <Image
-            src="/mourad-photo.jpg"
-            alt={profile.name}
-            width={720}
-            height={900}
-            priority
-            className="h-auto w-full rounded-[24px] object-cover"
-          />
+        <div className={`${styles.photoOrb} group relative w-full max-w-md overflow-hidden rounded-[32px]`}>
+          <div className={`${styles.orbitTrack}`}>
+            <span className={styles.blob} />
+          </div>
+          <div className={`${styles.orbitTrack}`}>
+            <span className={styles.blob} />
+          </div>
+          <div className={`${styles.photoInner} relative`}>
+            <Image
+              src="/mourad-photo-hero.png"
+              alt={profile.name}
+              width={720}
+              height={900}
+              priority
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

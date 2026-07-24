@@ -18,13 +18,13 @@ export function About() {
           </p>
         </div>
         <div className="flex justify-center">
-          <div className="w-full max-w-md rounded-[28px] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 shadow-md">
+          <div className="group w-full max-w-md overflow-hidden rounded-[28px] transition duration-300 hover:-translate-y-1 hover:scale-[1.02]">
             <Image
-              src="/mourad-photo.jpg"
+              src="/mourad-photo-v2.png"
               alt="Portrait de Mourad Thabit"
               width={720}
               height={900}
-              className="h-auto w-full rounded-[22px] object-cover"
+              className="h-auto w-full rounded-[28px] object-cover transition duration-300 group-hover:scale-[1.02]"
             />
           </div>
         </div>
