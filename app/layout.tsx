@@ -24,6 +24,11 @@ export const metadata: Metadata = {
       "Portfolio one-page de Mourad Thabit, Product Builder spécialisé en workflow automation et SaaS solutions.",
     type: "website",
   },
+  icons: {
+    icon: '/mourad-photo-hero.png',
+    shortcut: '/mourad-photo-hero.png',
+    apple: '/mourad-photo-hero.png',
+  },
 };
 
 export default function RootLayout({
