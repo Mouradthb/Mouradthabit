@@ -38,6 +38,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${sora.variable} ${inter.variable} h-full antialiased`}>
+      <head>
+        <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
+        <link rel="icon" href="/favicon-16x16.png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="/favicon-32x32.png" />
+        <meta name="theme-color" content="#ffffff" />
+      </head>
       <body className="min-h-full bg-[color:var(--color-bg)] text-[color:var(--color-text-primary)]">
         {children}
       </body>
