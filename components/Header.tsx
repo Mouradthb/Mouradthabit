@@ -12,8 +12,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[color:var(--color-border)]/80 bg-[color:var(--color-bg)]/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
-        <Link href="#top" className="text-lg font-semibold tracking-tight text-[color:var(--color-text-primary)]">
-          {profile.name}
+        <Link href="#top" className="flex items-center gap-3">
+          <img src="/MTLG.png" alt="Mourad Thabit logo" className="h-10 w-auto" />
+          <span className="text-lg font-semibold tracking-tight text-[color:var(--color-text-primary)]">
+            {profile.name}
+          </span>
         </Link>
         <nav aria-label="Menu principal" className="hidden items-center gap-6 md:flex">
           {navItems.map((item) => (
