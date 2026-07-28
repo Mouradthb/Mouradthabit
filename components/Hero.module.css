@@ -1,60 +1,244 @@
+/* ─── Conteneur principal ─── */
 .photoOrb {
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  will-change: transform;
 }
 
+@media (min-width: 640px) {
+  .photoOrb {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+/* ─── Animation "float" ─── */
 .photoOrb:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(255, 107, 74, 0.15);
 }
 
+.photoOrbFloat {
+  animation: float 6s ease-in-out infinite;
+}
+
+.photoOrb:hover .photoOrbFloat {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ─── Halo lumineux ─── */
+.glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 107, 74, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.photoOrb:hover .glow {
+  opacity: 1;
+}
+
+/* ─── Pistes orbitales ─── */
 .orbitTrack {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  opacity: 0;
+  opacity: 0.35;
   pointer-events: none;
   z-index: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease;
 }
 
 .photoOrb:hover .orbitTrack {
   opacity: 1;
 }
 
+/* 4 orbites avec vitesses et directions différentes */
+.orbitTrack:nth-child(1) {
+  animation: spin 4s linear infinite;
+}
+
+.orbitTrack:nth-child(2) {
+  animation: spinReverse 6s linear infinite;
+}
+
+.orbitTrack:nth-child(3) {
+  animation: spin 8s linear infinite;
+}
+
+.orbitTrack:nth-child(4) {
+  animation: spinReverse 10s linear infinite;
+}
+
+/* ─── Blobs orbitaux ─── */
 .blob {
   position: absolute;
-  top: -8px;
+  top: -6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 24px;
-  height: 24px;
   border-radius: 9999px;
   display: block;
+  will-change: transform, opacity;
+  transition: width 0.3s ease, height 0.3s ease, box-shadow 0.3s ease;
 }
 
-.orbitTrack:first-child {
-  animation: spin 3s linear infinite;
+/* Blob 1 — accent (orange) */
+.orbitTrack:nth-child(1) .blob {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--color-accent), #ff8a6f);
+  box-shadow: 0 0 12px rgba(255, 107, 74, 0.5);
 }
 
-.orbitTrack:first-child .blob {
+/* Blob 2 — accent-2 (jaune) */
+.orbitTrack:nth-child(2) .blob {
+  width: 16px;
+  height: 16px;
+  top: -4px;
+  background: linear-gradient(135deg, var(--color-accent-2), #f7c78a);
+  box-shadow: 0 0 10px rgba(245, 180, 97, 0.5);
+}
+
+/* Blob 3 — violet / secondaire */
+.orbitTrack:nth-child(3) .blob {
+  width: 14px;
+  height: 14px;
+  top: -3px;
+  background: linear-gradient(135deg, var(--color-secondary), #5a5a8e);
+  box-shadow: 0 0 8px rgba(46, 46, 82, 0.4);
+}
+
+/* Blob 4 — blanc avec glow */
+.orbitTrack:nth-child(4) .blob {
+  width: 10px;
+  height: 10px;
+  top: -2px;
+  background: white;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+}
+
+/* Au hover : les blobs grossissent et s'intensifient */
+.photoOrb:hover .blob {
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 0 24px rgba(255, 107, 74, 0.7);
+}
+
+.photoOrb:hover .orbitTrack:nth-child(2) .blob {
+  width: 22px;
+  height: 22px;
+}
+
+.photoOrb:hover .orbitTrack:nth-child(3) .blob {
+  width: 18px;
+  height: 18px;
+}
+
+.photoOrb:hover .orbitTrack:nth-child(4) .blob {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Particules scintillantes ─── */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.photoOrb:hover .particle {
+  opacity: 0.8;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+.particle:nth-child(5) {
+  top: 10%;
+  left: 15%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 0s;
   background: var(--color-accent);
 }
 
-.orbitTrack:last-child {
-  animation: spinReverse 4.5s linear infinite;
-}
-
-.orbitTrack:last-child .blob {
+.particle:nth-child(6) {
+  top: 20%;
+  right: 10%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 0.3s;
   background: var(--color-accent-2);
 }
 
+.particle:nth-child(7) {
+  bottom: 15%;
+  left: 8%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 0.6s;
+  background: white;
+}
+
+.particle:nth-child(8) {
+  bottom: 25%;
+  right: 12%;
+  width: 4px;
+  height: 4px;
+  animation-delay: 0.9s;
+  background: var(--color-accent);
+}
+
+.particle:nth-child(9) {
+  top: 5%;
+  left: 70%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 1.2s;
+  background: white;
+}
+
+.particle:nth-child(10) {
+  bottom: 10%;
+  left: 60%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 1.5s;
+  background: var(--color-accent-2);
+}
+
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 0.2; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.5);
+  }
+}
+
+/* ─── Photo intérieure ─── */
 .photoInner {
   position: relative;
   width: 100%;
@@ -68,28 +252,86 @@
 
 .photoInner img {
   object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
+.photoOrb:hover .photoInner img {
+  transform: scale(1.05);
+}
+
+/* ─── Double soulignement ─── */
+.doubleUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.doubleUnderline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 4px 0 currentColor;
+}
+
+/* ─── Animations du texte ─── */
+.animateFadeInUp {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animateFadeInUp:nth-child(1) { animation-delay: 0.1s; }
+.animateFadeInUp:nth-child(2) { animation-delay: 0.3s; }
+.animateFadeInUp:nth-child(3) { animation-delay: 0.5s; }
+.animateFadeInUp:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes fadeInUp {
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+/* ─── Keyframes orbitaux ─── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes spinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
+/* ─── Réduction de mouvement ─── */
 @media (prefers-reduced-motion: reduce) {
-  .orbitTrack {
+  .orbitTrack,
+  .photoOrbFloat,
+  .photoOrb:hover .photoOrbFloat {
     animation: none;
+  }
+
+  .particle,
+  .photoOrb:hover .particle,
+  .photoOrb .particle {
+    animation: none;
+    opacity: 0;
+  }
+
+  .blob {
+    animation: none;
+  }
+
+  .animateFadeInUp {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .photoOrb:hover .photoInner img {
+    transform: none;
   }
 }

@@ -1,0 +1,27 @@
+/* ─── Curseur clignotant ─── */
+.caret {
+  display: inline-block;
+  margin-left: 0.05em;
+  font-weight: 300;
+  color: currentColor;
+  animation: blink 0.8s step-end infinite;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ─── Réduction de mouvement ─── */
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+    opacity: 1;
+  }
+}

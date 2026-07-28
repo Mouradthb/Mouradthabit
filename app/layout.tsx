@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
+import { BackgroundDecorations } from "@/components/BackgroundDecorations";
 
 const sora = Sora({
   variable: "--font-sora",
@@ -45,6 +46,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body className="min-h-full bg-[color:var(--color-bg)] text-[color:var(--color-text-primary)]">
+        <BackgroundDecorations />
         {children}
       </body>
     </html>
