@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useId } from "react";
 import styles from "./TypewriterHeading.module.css";
 
 interface TypewriterHeadingProps {
   /** The text(s) to type. If an array is given, cycles through with erase + retype. */
   text: string | string[];
-  /** Additional class names forwarded to the <h1> element. */
+  /** Additional class names forwarded to the container element. */
   className?: string;
   /** Typing speed in ms per character. Default 60. */
   speed?: number;
@@ -32,6 +32,7 @@ export function TypewriterHeading({
   const [stringIndex, setStringIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const id = useId();
 
   // Detect prefers-reduced-motion on mount
   useEffect(() => {
@@ -110,16 +111,41 @@ export function TypewriterHeading({
     setPhase("typing");
   }, [text]);
 
+  // Determine the full text to reserve space (for arrays, use the longest string)
+  const fullText = strings.reduce((a, b) => (a.length >= b.length ? a : b));
+
   const showCaret = !reducedMotion;
 
+  // For reduced motion, render simply with full text and no animation wrapper
+  if (reducedMotion) {
+    return (
+      <Tag className={className}>
+        {strings[0]}
+        {showCaret && (
+          <span className={styles.caret} aria-hidden="true">
+            |
+          </span>
+        )}
+      </Tag>
+    );
+  }
+
   return (
-    <Tag className={className}>
-      {reducedMotion ? strings[0] : displayed}
-      {showCaret && (
-        <span className={styles.caret} aria-hidden="true">
-          |
-        </span>
-      )}
-    </Tag>
+    <div className={styles.wrapper} role="heading" aria-level={Tag === "h1" ? 1 : Tag === "h2" ? 2 : Tag === "h3" ? 3 : Tag === "h4" ? 4 : undefined} aria-label={currentString}>
+      {/* Ghost element — invisible, reserves the final rendered height */}
+      <Tag className={`${className} ${styles.ghost}`} aria-hidden="true">
+        {fullText}
+      </Tag>
+
+      {/* Animated element — overlaid on top of the ghost */}
+      <Tag className={`${className} ${styles.animated}`}>
+        {displayed}
+        {showCaret && (
+          <span className={styles.caret} aria-hidden="true">
+            |
+          </span>
+        )}
+      </Tag>
+    </div>
   );
 }

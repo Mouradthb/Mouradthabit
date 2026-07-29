@@ -1,3 +1,22 @@
+/* ─── Conteneur parent : réserve la hauteur finale ─── */
+.wrapper {
+  position: relative;
+}
+
+/* ─── Texte fantôme invisible : réserve l'espace du rendu final ─── */
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Texte animé : superposé par-dessus le ghost ─── */
+.animated {
+  position: absolute;
+  inset: 0;
+  white-space: pre-wrap;
+}
+
 /* ─── Curseur clignotant ─── */
 .caret {
   display: inline-block;
