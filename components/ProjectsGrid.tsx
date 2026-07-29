@@ -19,8 +19,8 @@ export function ProjectsGrid() {
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-xl font-semibold text-[color:var(--color-text-primary)]">{project.title}</h3>
               {project.isPrivate ? (
-                <span className="rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-bg-alt)] px-3 py-1 text-xs font-medium text-[color:var(--color-text-secondary)]">
-                  Projet client / code privé
+                <span className="rounded-full bg-[color:var(--color-bg-alt)] px-3 py-1 text-xs font-semibold text-[color:var(--color-accent)]">
+                  Privé
                 </span>
               ) : (
                 <span className="rounded-full bg-[color:var(--color-accent-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--color-accent)]">

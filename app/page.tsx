@@ -24,11 +24,11 @@ export default function Home() {
         </RevealOnScroll>
 
         <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-2 gap-8 rounded-[28px] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8 shadow-sm md:grid-cols-4 md:p-10">
+          <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8 shadow-sm md:grid-cols-3 md:p-10">
             <AnimatedCounter end={2} suffix="+" label="Années d'expérience" />
             <AnimatedCounter end={4} suffix="+" label="Projets livrés" />
             <AnimatedCounter end={12} suffix="+" label="Technologies maîtrisées" />
-            <AnimatedCounter end={500} suffix="+" label="Cafés ☕" duration={3000} />
+            {/*<AnimatedCounter end={500} suffix="+" label="Cafés ☕" duration={3000} />:*/}
           </div>
         </section>
 
